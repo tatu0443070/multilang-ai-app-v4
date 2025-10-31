@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>食品イラスト音声アプリ（AI判別＋多言語音声）</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0/dist/mobilenet.min.js"></script>
+</head>
+<body class="bg-white text-gray-800 flex flex-col items-center p-4 min-h-screen">
+  <h1 class="text-2xl font-bold mb-4 text-center">食品イラスト音声アプリ（AI判別＋多言語音声）</h1>
+
+  <div class="w-full max-w-md">
+    <label class="block mb-2 text-sm font-medium">食品イラストをアップロード</label>
+    <input type="file" accept="image/*" id="imageUpload" class="mb-3 w-full" />
+    <div class="flex justify-center mb-3">
+      <img id="preview" class="hidden rounded-2xl shadow-md w-48 h-48 object-cover" alt="uploaded preview" />
+    </div>
+
+    <div class="mb-3">
+      <button id="detectBtn" class="bg-gray-700 text-white px-4 py-2 rounded-full w-full">画像をアップロードしてください</button>
+    </div>
+
+    <label class="block mb-2 text-sm font-medium">判別結果（インドネシア語）</label>
+    <input type="text" id="textInput" placeholder="画像をアップロードすると自動入力されます"
+      class="border p-2 rounded mb-3 w-full text-center" />
+
+    <div class="space-y-2">
+      <button onclick="speak('id-ID')" class="bg-green-500 text-white px-4 py-2 rounded-full w-full">🇮🇩 Bahasa Indonesia 🔊</button>
+      <button onclick="speak('en-US')" class="bg-blue-500 text-white px-4 py-2 rounded-full w-full">🇬🇧 English 🔊</button>
+      <button onclick="speak('ja-JP')" class="bg-red-500 text-white px-4 py-2 rounded-full w-full">🇯🇵 日本語 🔊</button>
+    </div>
+
+    <p class="mt-4 text-xs text-gray-600 text-center">
+      注意：画像判定はMobileNetを使用し、食品に特化しています。翻訳はインターネット接続が必要ですが、音声はオフラインで再生可能です。
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
